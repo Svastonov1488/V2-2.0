@@ -68,10 +68,12 @@ def main():
         f"#profile-title: {PROFILE_TITLE}",
         f"#profile-update-interval: {UPDATE_INTERVAL}",
         f"#support-url: {SUPPORT_URL}",
+        "#subscription-autoconnect: 1",
+        "#subscription-autoconnect-type: lowestdelay",
+        "#subscription-ping-onopen-enabled: 1",
         (
             f"#announce: Не работает? Обновите подписку "
-            f"// Автор @KFCElmir // обновлено: {current_time} "
-            f"| конфигов: {len(configs)}"
+            f"// Автор @KFCElmir // обновлено: {current_time}"
         ),
     ]
 
