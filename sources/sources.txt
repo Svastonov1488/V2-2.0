@@ -2,5 +2,4 @@
 
 # Добавляй свои HTTPS-ссылки ниже
 # Одна ссылка на строку
-https://v2keys.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/korol5028/Vpn-cosmos/refs/heads/main/subscription.json
