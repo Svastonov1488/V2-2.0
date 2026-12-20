@@ -5,4 +5,4 @@
 #subscription-autoconnect: 1
 #subscription-autoconnect-type: lowestdelay
 #subscription-ping-onopen-enabled: 1
-#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 20.12.2026 14:05 UTC
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 20.12.2026 19:04 UTC
