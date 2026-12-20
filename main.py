@@ -1,69 +1,96 @@
 import base64
+from datetime import datetime, timezone
+from pathlib import Path
 
 from config import SOURCES_FILE, OUTPUT_FILE
-
 from parser.fetcher import fetch_source
 from parser.extractor import process_source
 from parser.validator import validate_config
+
+
+PROFILE_TITLE = "V2Ключи 2.0"
+SUPPORT_URL = "t.me/KFCElmir"
+UPDATE_INTERVAL = 1
+EXPIRE = 2524608000
 
 
 def load_sources():
     if not SOURCES_FILE.exists():
         return []
 
-    return [
-        line.strip()
-        for line in SOURCES_FILE.read_text(
-            encoding="utf-8"
-        ).splitlines()
-        if line.strip()
-        and not line.strip().startswith("#")
-    ]
+    sources = []
+
+    with open(SOURCES_FILE, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+
+            if line and not line.startswith("#"):
+                sources.append(line)
+
+    return sources
 
 
 def main():
-    print("=== V2 KEYS PARSER ===")
+    print("Starting V2 Keys Parser...")
 
     sources = load_sources()
     configs = set()
 
-    print(f"Sources: {len(sources)}")
+    for source in sources:
+        try:
+            print(f"Processing source: {source}")
 
-    for url in sources:
-        print(f"[FETCH] {url}")
+            content = fetch_source(source)
 
-        content = fetch_source(url)
+            if not content:
+                continue
 
-        if content:
-            configs.update(
-                process_source(content)
-            )
+            extracted = process_source(content)
 
-    valid = sorted(
-        config
-        for config in configs
-        if validate_config(config)
+            for config in extracted:
+                if validate_config(config):
+                    configs.add(config)
+
+        except Exception as error:
+            print(f"Source error: {error}")
+
+    configs = sorted(configs)
+
+    output_dir = Path(OUTPUT_FILE).parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    current_time = datetime.now(timezone.utc).strftime(
+        "%d.%m.%Y %H:%M UTC"
     )
 
-    OUTPUT_FILE.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    header = [
+        f"#subscription-userinfo: upload=0; download=0; total=0; expire={EXPIRE}",
+        f"#profile-title: {PROFILE_TITLE}",
+        f"#profile-update-interval: {UPDATE_INTERVAL}",
+        f"#support-url: {SUPPORT_URL}",
+        (
+            f"#announce: Не работает? Обновите подписку "
+            f"// Автор @KFCElmir // обновлено: {current_time} "
+            f"| конфигов: {len(configs)}"
+        ),
+    ]
 
-    subscription = base64.b64encode(
-        "\n".join(valid).encode("utf-8")
+    config_text = "\n".join(configs)
+
+    encoded_configs = base64.b64encode(
+        config_text.encode("utf-8")
     ).decode("ascii")
 
-    OUTPUT_FILE.write_text(
-        subscription,
-        encoding="utf-8"
-    )
+    result = "\n".join(header) + "\n"
 
-    print("----------------------")
-    print(f"Found: {len(configs)}")
-    print(f"Valid: {len(valid)}")
-    print("Subscription saved!")
-    print("======================")
+    if configs:
+        result += encoded_configs + "\n"
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        file.write(result)
+
+    print(f"Finished! Configurations: {len(configs)}")
+    print(f"Output: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
