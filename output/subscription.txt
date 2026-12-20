@@ -1,0 +1,8 @@
+#subscription-userinfo: upload=0; download=0; total=0; expire=2524608000
+#profile-title: V2Ключи 2.0
+#profile-update-interval: 1
+#support-url: t.me/KFCElmir
+#subscription-autoconnect: 1
+#subscription-autoconnect-type: lowestdelay
+#subscription-ping-onopen-enabled: 1
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 20.12.2026 07:17 UTC
