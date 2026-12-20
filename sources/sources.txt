@@ -2,3 +2,4 @@
 
 # Добавляй свои HTTPS-ссылки ниже
 # Одна ссылка на строку
+https://v2keys.aeryxvpn.workers.dev
