@@ -29,10 +29,16 @@ jobs:
           python-version: "3.12"
 
       - name: Install libraries
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
 
       - name: Run V2 Parser
-        run: python main.py
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          echo "PROJECT FILES:"
+          ls -la
+          echo "RUNNING PARSER:"
+          python main.py
 
       - name: Save subscription
         env:
