@@ -16,6 +16,7 @@ EXPIRE = 2524608000
 
 def load_sources():
     if not SOURCES_FILE.exists():
+        print("[ERROR] Sources file not found")
         return []
 
     sources = []
@@ -36,6 +37,8 @@ def main():
     sources = load_sources()
     configs = set()
 
+    print(f"Sources loaded: {len(sources)}")
+
     for source in sources:
         try:
             print(f"Processing source: {source}")
@@ -43,16 +46,27 @@ def main():
             content = fetch_source(source)
 
             if not content:
+                print("[WARNING] Empty source")
                 continue
 
             extracted = process_source(content)
 
+            valid_count = 0
+            invalid_count = 0
+
             for config in extracted:
                 if validate_config(config):
                     configs.add(config)
+                    valid_count += 1
+                else:
+                    invalid_count += 1
+
+            print(f"Extracted: {len(extracted)}")
+            print(f"Valid: {valid_count}")
+            print(f"Rejected: {invalid_count}")
 
         except Exception as error:
-            print(f"Source error: {error}")
+            print(f"[ERROR] Source error: {error}")
 
     configs = sorted(configs)
 
