@@ -7,7 +7,7 @@ from config import REQUEST_TIMEOUT, MAX_SOURCE_SIZE
 def fetch_source(url):
     parsed = urlsplit(url)
 
-    if parsed.scheme != "https" or not parsed.hostname:
+    if parsed.scheme not in {"https", "http"} or not parsed.hostname:
         print("[BLOCKED] Invalid URL")
         return ""
 
