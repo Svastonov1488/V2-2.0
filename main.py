@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -5,6 +6,7 @@ from config import SOURCES_FILE, OUTPUT_FILE
 from parser.fetcher import fetch_source
 from parser.extractor import process_source
 from parser.validator import validate_config
+from parser.checker import check_config
 
 
 PROFILE_TITLE = "V2Ключи 2.0"
@@ -12,22 +14,21 @@ SUPPORT_URL = "t.me/KFCElmir"
 UPDATE_INTERVAL = 1
 EXPIRE = 2524608000
 
+MAX_CONFIGS = 30
+MAX_WORKERS = 20
+
 
 def load_sources():
     if not SOURCES_FILE.exists():
         print("[ERROR] Sources file not found")
         return []
 
-    sources = []
-
     with open(SOURCES_FILE, "r", encoding="utf-8") as file:
-        for line in file:
-            line = line.strip()
-
-            if line and not line.startswith("#"):
-                sources.append(line)
-
-    return sources
+        return [
+            line.strip()
+            for line in file
+            if line.strip() and not line.strip().startswith("#")
+        ]
 
 
 def main():
@@ -50,24 +51,47 @@ def main():
 
             extracted = process_source(content)
 
-            valid_count = 0
-            invalid_count = 0
+            valid = {
+                config for config in extracted
+                if validate_config(config)
+            }
 
-            for config in extracted:
-                if validate_config(config):
-                    configs.add(config)
-                    valid_count += 1
-                else:
-                    invalid_count += 1
+            configs.update(valid)
 
             print(f"Extracted: {len(extracted)}")
-            print(f"Valid: {valid_count}")
-            print(f"Rejected: {invalid_count}")
+            print(f"Valid: {len(valid)}")
 
         except Exception as error:
             print(f"[ERROR] Source error: {error}")
 
-    configs = sorted(configs)
+    print(f"Unique configs: {len(configs)}")
+    print("Checking authorized servers...")
+
+    working = []
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        tasks = {
+            executor.submit(check_config, config): config
+            for config in configs
+        }
+
+        for task in as_completed(tasks):
+            config = tasks[task]
+
+            try:
+                ping = task.result()
+
+                if ping is not None:
+                    working.append((ping, config))
+                    print(f"[OK] {ping} ms")
+
+            except Exception as error:
+                print(f"[ERROR] Check failed: {error}")
+
+    working.sort(key=lambda item: item[0])
+
+    selected = working[:MAX_CONFIGS]
+    configs = [config for ping, config in selected]
 
     output_dir = Path(OUTPUT_FILE).parent
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -98,7 +122,10 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
 
-    print(f"Finished! Configurations: {len(configs)}")
+    print("--------------------------------")
+    print(f"Checked: {len(tasks)}")
+    print(f"Reachable: {len(working)}")
+    print(f"Selected: {len(configs)}")
     print(f"Output: {OUTPUT_FILE}")
 
 
