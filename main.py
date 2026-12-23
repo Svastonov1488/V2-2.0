@@ -1,4 +1,3 @@
-import base64
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -91,16 +90,10 @@ def main():
         ),
     ]
 
-    config_text = "\n".join(configs)
-
-    encoded_configs = base64.b64encode(
-        config_text.encode("utf-8")
-    ).decode("ascii")
-
     result = "\n".join(header) + "\n"
 
     if configs:
-        result += encoded_configs + "\n"
+        result += "\n".join(configs) + "\n"
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
