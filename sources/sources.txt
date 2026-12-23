@@ -2,4 +2,5 @@
 
 # Добавляй свои HTTPS-ссылки ниже
 # Одна ссылка на строку
-https://raw.githubusercontent.com/korol5028/Vpn-cosmos/refs/heads/main/subscription.json
+https://raw.githubusercontent.com/xc0000e9/deatnote/main/Hiddify-next.fragment
+http://yalda.nscl.ir
