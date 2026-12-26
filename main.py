@@ -7,6 +7,7 @@ from parser.fetcher import fetch_source
 from parser.extractor import process_source
 from parser.validator import validate_config
 from parser.checker import check_config
+from parser.country import rename_configs
 
 
 PROFILE_TITLE = "V2Ключи 2.0"
@@ -92,6 +93,9 @@ def main():
 
     selected = working[:MAX_CONFIGS]
     configs = [config for ping, config in selected]
+
+    print("Detecting server countries...")
+    configs = rename_configs(configs)
 
     output_dir = Path(OUTPUT_FILE).parent
     output_dir.mkdir(parents=True, exist_ok=True)
