@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 from config import SOURCES_FILE, OUTPUT_FILE
 from parser.fetcher import fetch_source
@@ -97,6 +98,16 @@ def main():
     print("Detecting server countries...")
     configs = rename_configs(configs)
 
+    # Отдельная запись ведёт на конфиг с минимальной TCP-задержкой,
+    # измеренной GitHub Actions во время текущего обновления.
+    output_configs = []
+    if selected:
+        best_config = selected[0][1].split("#", 1)[0]
+        auto_name = quote("⚡ Автовыбор", safe="")
+        output_configs.append(f"{best_config}#{auto_name}")
+
+    output_configs.extend(configs)
+
     output_dir = Path(OUTPUT_FILE).parent
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -120,8 +131,8 @@ def main():
 
     result = "\n".join(header) + "\n"
 
-    if configs:
-        result += "\n".join(configs) + "\n"
+    if output_configs:
+        result += "\n".join(output_configs) + "\n"
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
@@ -130,6 +141,7 @@ def main():
     print(f"Checked: {len(tasks)}")
     print(f"Reachable: {len(working)}")
     print(f"Selected: {len(configs)}")
+    print(f"Auto-select entry: {'enabled' if selected else 'unavailable'}")
     print(f"Output: {OUTPUT_FILE}")
 
 
