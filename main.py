@@ -67,6 +67,13 @@ def main():
             print(f"[ERROR] Source error: {error}")
 
     print(f"Unique configs: {len(configs)}")
+
+    # Не затираем последнюю рабочую подписку, если источник временно
+    # недоступен или вернул страницу ошибки вместо конфигураций.
+    if not configs:
+        print("[ERROR] No configs extracted. Existing subscription was preserved.")
+        return
+
     print("Checking authorized servers...")
 
     working = []
