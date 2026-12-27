@@ -12,7 +12,7 @@ def extract_configs(text):
     pattern = re.compile(rf"(?:{protocols})://[^\\s<>\\\"']+", re.IGNORECASE)
 
     for match in pattern.findall(text):
-        configs.add(match.rstrip(",;)]}\\\"'"))
+        configs.add(match.rstrip(",;)]}\"'"))
     return configs
 
 
