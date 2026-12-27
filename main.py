@@ -103,7 +103,7 @@ def main():
     output_configs = []
     if selected:
         best_config = selected[0][1].split("#", 1)[0]
-        auto_name = quote("⚡ Автовыбор", safe="")
+        auto_name = quote("🇪🇺 AUTO — Самый быстрый ⚡", safe="")
         output_configs.append(f"{best_config}#{auto_name}")
 
     output_configs.extend(configs)
