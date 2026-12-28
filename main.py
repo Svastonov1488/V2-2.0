@@ -99,6 +99,12 @@ def main():
 
     working.sort(key=lambda item: item[0])
 
+    # Never replace a previously published subscription with an empty list
+    # when a source is temporarily down or no tunnel probe succeeds.
+    if not working:
+        print("[ERROR] No configs passed the real tunnel check. Existing subscription was preserved.")
+        return
+
     selected = working[:MAX_CONFIGS]
     configs = [config for ping, config in selected]
 
