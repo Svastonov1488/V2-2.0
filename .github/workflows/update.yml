@@ -1,6 +1,14 @@
 name: V2 Keys Auto Update
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'main.py'
+      - 'config.py'
+      - 'parser/**'
+      - 'sources/sources.txt'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
