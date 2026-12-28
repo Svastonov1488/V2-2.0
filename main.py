@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlsplit
 
 from config import SOURCES_FILE, OUTPUT_FILE
 from parser.fetcher import fetch_source
@@ -99,14 +99,37 @@ def main():
 
     working.sort(key=lambda item: item[0])
 
-    # Never replace a previously published subscription with an empty list
-    # when a source is temporarily down or no tunnel probe succeeds.
-    if not working:
-        print("[ERROR] No configs passed the real tunnel check. Existing subscription was preserved.")
+    # XHTTP оставляем даже без подтверждённого пинга: если sing-box
+    # не смог проверить такой транспорт, это ещё не доказывает, что он нерабочий.
+    xhttp_configs = []
+    for config in configs:
+        try:
+            parsed = urlsplit(config)
+            transport = parse_qs(parsed.query).get("type", [""])[0].lower()
+            if transport in {"xhttp", "splithttp"}:
+                xhttp_configs.append(config)
+        except ValueError:
+            continue
+
+    if not working and not xhttp_configs:
+        print("[ERROR] No verified configs or XHTTP entries. Existing subscription was preserved.")
         return
 
-    selected = working[:MAX_CONFIGS]
-    configs = [config for ping, config in selected]
+    ping_by_config = {config: ping for ping, config in working}
+    selected_configs = list(dict.fromkeys(xhttp_configs))[:MAX_CONFIGS]
+
+    # После XHTTP заполняем оставшиеся места конфигами с успешной проверкой.
+    for ping, config in working:
+        if len(selected_configs) >= MAX_CONFIGS:
+            break
+        if config not in selected_configs:
+            selected_configs.append(config)
+
+    selected = [
+        (ping_by_config.get(config), config)
+        for config in selected_configs
+    ]
+    configs = selected_configs
 
     print("Detecting server countries...")
     configs = rename_configs(configs)
@@ -114,8 +137,11 @@ def main():
     # Отдельная запись ведёт на конфиг с минимальной TCP-задержкой,
     # измеренной GitHub Actions во время текущего обновления.
     output_configs = []
-    if selected:
-        best_config = selected[0][1].split("#", 1)[0]
+    verified_selected = [
+        (ping, config) for ping, config in selected if ping is not None
+    ]
+    if verified_selected:
+        best_config = verified_selected[0][1].split("#", 1)[0]
         auto_name = quote("🇪🇺 AUTO — Самый быстрый ⚡", safe="")
         output_configs.append(f"{best_config}#{auto_name}")
 
