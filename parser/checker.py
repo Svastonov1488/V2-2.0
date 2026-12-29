@@ -10,7 +10,8 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 
 SING_BOX = os.environ.get("SING_BOX_BIN", "sing-box")
-PROBE_URL = "https://www.gstatic.com/generate_204"
+# Keep the parser probe identical to the URL configured for Happ's Via Proxy GET ping.
+PROBE_URL = "https://cp.cloudflare.com/generate_204"
 PROBE_TIMEOUT = 8
 
 
@@ -216,7 +217,7 @@ def _free_port():
 
 
 def check_config(config, timeout=PROBE_TIMEOUT):
-    """Measure an HTTPS request through the actual proxy protocol, not a TCP port."""
+    """Measure an HTTPS GET through the proxy using the same probe as Happ."""
     if not shutil.which(SING_BOX):
         print("[CHECK] sing-box executable is missing")
         return None
@@ -268,7 +269,6 @@ def check_config(config, timeout=PROBE_TIMEOUT):
         if not ready:
             return None
 
-        started = time.perf_counter()
         result = subprocess.run(
             [
                 "curl", "--silent", "--show-error",
