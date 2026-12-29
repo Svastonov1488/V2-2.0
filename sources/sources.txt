@@ -1,2 +1,1 @@
-https://mix.aeryxvpn.workers.dev
 https://aeryxvpn-sub.aeryxvpn.workers.dev
