@@ -38,7 +38,7 @@ def main():
     print("Starting V2 Keys Parser...")
 
     sources = load_sources()
-    configs = set()
+    configs = []
 
     print(f"Sources loaded: {len(sources)}")
 
@@ -54,12 +54,12 @@ def main():
 
             extracted = process_source(content)
 
-            valid = {
+            valid = [
                 config for config in extracted
                 if validate_config(config)
-            }
+            ]
 
-            configs.update(valid)
+            configs.extend(valid)
 
             print(f"Extracted: {len(extracted)}")
             print(f"Valid: {len(valid)}")
@@ -67,7 +67,7 @@ def main():
         except Exception as error:
             print(f"[ERROR] Source error: {error}")
 
-    print(f"Unique configs: {len(configs)}")
+    print(f"Configs including duplicates: {len(configs)}")
 
     # Не затираем последнюю рабочую подписку, если источник временно
     # недоступен или вернул страницу ошибки вместо конфигураций.
