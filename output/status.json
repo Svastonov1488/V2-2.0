@@ -1,130 +1,18 @@
 {
   "servers": [
     {
-      "name": "🇮🇹 Italy 1",
-      "ping_ms": 493.21
+      "name": "🇷🇺 Russia 1",
+      "ping_ms": 1046.72
     },
     {
-      "name": "🇰🇷 South Korea 1",
-      "ping_ms": 491.58
-    },
-    {
-      "name": "🇰🇷 South Korea 2",
-      "ping_ms": 491.58
-    },
-    {
-      "name": "🇳🇱 Netherlands 1",
-      "ping_ms": 498.18
-    },
-    {
-      "name": "🇳🇱 Netherlands 2",
-      "ping_ms": 498.18
-    },
-    {
-      "name": "🇩🇪 Germany 1",
-      "ping_ms": 496.6
-    },
-    {
-      "name": "🇮🇱 Israel 1",
-      "ping_ms": 484.72
-    },
-    {
-      "name": "🇧🇪 Belgium 1",
-      "ping_ms": 497.7
-    },
-    {
-      "name": "🇳🇱 The Netherlands 1",
-      "ping_ms": 445.8
-    },
-    {
-      "name": "🇳🇱 The Netherlands 2",
-      "ping_ms": 476.19
-    },
-    {
-      "name": "🇳🇱 The Netherlands 3",
-      "ping_ms": 453.48
-    },
-    {
-      "name": "🇺🇸 United States 1",
-      "ping_ms": 318.52
-    },
-    {
-      "name": "🇺🇸 United States 2",
-      "ping_ms": 318.52
-    },
-    {
-      "name": "🇩🇪 Germany 2",
-      "ping_ms": 498.02
-    },
-    {
-      "name": "🇩🇪 Germany 3",
-      "ping_ms": 495.24
-    },
-    {
-      "name": "🇩🇪 Germany 4",
-      "ping_ms": 490.96
-    },
-    {
-      "name": "🇩🇪 Germany 5",
-      "ping_ms": 494.89
-    },
-    {
-      "name": "🇩🇪 Germany 6",
-      "ping_ms": 486.37
-    },
-    {
-      "name": "🇩🇪 Germany 7",
-      "ping_ms": 486.37
-    },
-    {
-      "name": "🇬🇧 United Kingdom 1",
-      "ping_ms": 478.69
-    },
-    {
-      "name": "🇳🇱 The Netherlands 4",
-      "ping_ms": 489.34
-    },
-    {
-      "name": "🇩🇪 Germany 8",
-      "ping_ms": 482.67
-    },
-    {
-      "name": "🇩🇪 Germany 9",
-      "ping_ms": 489.78
-    },
-    {
-      "name": "🇳🇱 The Netherlands 5",
-      "ping_ms": 496.69
-    },
-    {
-      "name": "🇫🇷 France 1",
-      "ping_ms": 476.93
-    },
-    {
-      "name": "🇩🇪 Germany 10",
-      "ping_ms": 489.15
-    },
-    {
-      "name": "🇩🇪 Germany 11",
-      "ping_ms": 489.15
-    },
-    {
-      "name": "🇨🇦 Canada 1",
-      "ping_ms": 192.37
-    },
-    {
-      "name": "🇩🇪 Germany 12",
-      "ping_ms": 464.89
-    },
-    {
-      "name": "🇳🇱 Netherlands 3",
-      "ping_ms": 498.69
+      "name": "🇨🇭 Switzerland 1",
+      "ping_ms": 943.63
     }
   ],
-  "checked": 535,
-  "working": 282,
-  "not_working": 253,
-  "selected": 30,
+  "checked": 10,
+  "working": 2,
+  "not_working": 8,
+  "selected": 2,
   "auto_select": true,
-  "updated_at": "29.12.2026 16:38 UTC"
+  "updated_at": "29.12.2026 18:11 UTC"
 }
