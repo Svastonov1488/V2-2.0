@@ -1,8 +1,130 @@
 {
+  "servers": [
+    {
+      "name": "🇪🇸 Spain 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇵🇱 Poland 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇷🇺 Russia 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇮🇳 India 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇫🇷 France 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇸🇬 Singapore 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇺🇸 USA 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇵🇱 Poland 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇵🇱 Poland 3",
+      "ping_ms": null
+    },
+    {
+      "name": "🇪🇸 Spain 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇷🇺 Russia 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇸🇪 Sweden 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇪🇸 Spain 3",
+      "ping_ms": null
+    },
+    {
+      "name": "🇮🇳 India 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇫🇮 Finland 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇩🇪 Germany 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇪🇸 Spain 4",
+      "ping_ms": null
+    },
+    {
+      "name": "🇦🇺 Australia 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇹🇷 Turkey 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇹🇷 Turkey 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇯🇵 Japan 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇰🇷 South Korea 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇬🇧 UK 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇨🇭 Switzerland 1",
+      "ping_ms": null
+    },
+    {
+      "name": "🇸🇬 Singapore 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇦🇺 Australia 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇫🇷 France 2",
+      "ping_ms": null
+    },
+    {
+      "name": "🇹🇷 Turkey 3",
+      "ping_ms": null
+    },
+    {
+      "name": "🇫🇷 France 3",
+      "ping_ms": null
+    },
+    {
+      "name": "🇮🇹 Italy 1",
+      "ping_ms": null
+    }
+  ],
   "checked": 4923,
-  "working": 3121,
-  "not_working": 1802,
+  "working": 3131,
+  "not_working": 1792,
   "selected": 30,
   "auto_select": true,
-  "updated_at": "29.12.2026 13:40 UTC"
+  "updated_at": "29.12.2026 13:51 UTC"
 }
