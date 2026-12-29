@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import quote
 
 from config import SOURCES_FILE, OUTPUT_FILE
 from parser.fetcher import fetch_source
@@ -100,37 +100,15 @@ def main():
 
     working.sort(key=lambda item: item[0])
 
-    # XHTTP оставляем даже без подтверждённого пинга: если sing-box
-    # не смог проверить такой транспорт, это ещё не доказывает, что он нерабочий.
-    xhttp_configs = []
-    for config in configs:
-        try:
-            parsed = urlsplit(config)
-            transport = parse_qs(parsed.query).get("type", [""])[0].lower()
-            if transport in {"xhttp", "splithttp"}:
-                xhttp_configs.append(config)
-        except ValueError:
-            continue
-
-    if not working and not xhttp_configs:
-        print("[ERROR] No verified configs or XHTTP entries. Existing subscription was preserved.")
+    # В подписку попадают только конфиги, прошедшие реальную HTTPS-проверку
+    # через sing-box и вернувшие HTTP 204.
+    if not working:
+        print("[ERROR] No configs passed the real proxy check. Existing subscription was preserved.")
         return
 
-    ping_by_config = {config: ping for ping, config in working}
-    selected_configs = list(dict.fromkeys(xhttp_configs))[:MAX_CONFIGS]
-
-    # После XHTTP заполняем оставшиеся места конфигами с успешной проверкой.
-    for ping, config in working:
-        if len(selected_configs) >= MAX_CONFIGS:
-            break
-        if config not in selected_configs:
-            selected_configs.append(config)
-
-    selected = [
-        (ping_by_config.get(config), config)
-        for config in selected_configs
-    ]
-    configs = selected_configs
+    working.sort(key=lambda item: item[0])
+    selected = working[:MAX_CONFIGS]
+    configs = [config for _, config in selected]
 
     print("Detecting server countries...")
     configs = rename_configs(configs)
@@ -141,13 +119,8 @@ def main():
     verified_selected = [
         (ping, config) for ping, config in selected if ping is not None
     ]
-    # Если проверенные по задержке конфиги есть — берём самый быстрый.
-    # Если проверка не поддержала транспорт (например, XHTTP), всё равно
-    # добавляем AUTO на первый доступный конфиг, а клиент использует lowestdelay.
-    auto_candidate = (
-        verified_selected[0][1] if verified_selected
-        else (configs[0] if configs else None)
-    )
+    # AUTO всегда указывает на самый быстрый конфиг, прошедший проверку.
+    auto_candidate = verified_selected[0][1] if verified_selected else None
     if auto_candidate:
         auto_name = quote("🇪🇺 AUTO — Автовыбор ⚡", safe="")
         output_configs.append(f"{auto_candidate.split('#', 1)[0]}#{auto_name}")
