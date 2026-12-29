@@ -1,130 +1,130 @@
 {
   "servers": [
     {
+      "name": "🇨🇭 Switzerland 1",
+      "ping_ms": 59.48
+    },
+    {
       "name": "🇵🇱 Poland 1",
-      "ping_ms": 160.83
-    },
-    {
-      "name": "🇪🇸 Spain 1",
-      "ping_ms": 161.63
-    },
-    {
-      "name": "🇵🇱 Poland 2",
-      "ping_ms": 161.63
-    },
-    {
-      "name": "🇫🇮 Finland 1",
-      "ping_ms": 71.82
-    },
-    {
-      "name": "🇩🇪 Germany 1",
-      "ping_ms": 71.82
-    },
-    {
-      "name": "🇪🇸 Spain 2",
-      "ping_ms": 63.02
-    },
-    {
-      "name": "🇦🇺 Australia 1",
-      "ping_ms": 63.02
-    },
-    {
-      "name": "🇹🇷 Turkey 1",
-      "ping_ms": 57.45
-    },
-    {
-      "name": "🇹🇷 Turkey 2",
-      "ping_ms": 57.45
-    },
-    {
-      "name": "🇯🇵 Japan 1",
-      "ping_ms": 78.93
+      "ping_ms": 59.48
     },
     {
       "name": "🇰🇷 South Korea 1",
-      "ping_ms": 78.93
+      "ping_ms": 89.17
     },
     {
       "name": "🇮🇳 India 1",
-      "ping_ms": 160.78
+      "ping_ms": 89.17
+    },
+    {
+      "name": "🇫🇮 Finland 1",
+      "ping_ms": 62.06
     },
     {
       "name": "🇫🇮 Finland 2",
-      "ping_ms": 157.95
-    },
-    {
-      "name": "🇮🇹 Italy 1",
-      "ping_ms": 160.63
-    },
-    {
-      "name": "🇫🇮 Finland 3",
-      "ping_ms": 160.63
-    },
-    {
-      "name": "🇷🇺 Russia 1",
-      "ping_ms": 161.25
-    },
-    {
-      "name": "🇩🇪 Germany 2",
-      "ping_ms": 158.74
-    },
-    {
-      "name": "🇮🇹 Italy 2",
-      "ping_ms": 149.56
-    },
-    {
-      "name": "🇫🇮 Finland 4",
-      "ping_ms": 149.88
-    },
-    {
-      "name": "🇨🇦 Canada 1",
-      "ping_ms": 159.67
-    },
-    {
-      "name": "🇨🇦 Canada 2",
-      "ping_ms": 159.67
-    },
-    {
-      "name": "🇹🇷 Turkey 3",
-      "ping_ms": 159.85
-    },
-    {
-      "name": "🇵🇱 Poland 3",
-      "ping_ms": 159.66
-    },
-    {
-      "name": "🇳🇱 Netherlands 1",
-      "ping_ms": 157.87
-    },
-    {
-      "name": "🇬🇧 UK 1",
-      "ping_ms": 161.99
+      "ping_ms": 62.06
     },
     {
       "name": "🇸🇪 Sweden 1",
-      "ping_ms": 155.94
+      "ping_ms": 66.18
+    },
+    {
+      "name": "🇷🇺 Russia 1",
+      "ping_ms": 81.93
+    },
+    {
+      "name": "🇸🇪 Sweden 2",
+      "ping_ms": 81.93
+    },
+    {
+      "name": "🇩🇪 Germany 1",
+      "ping_ms": 81.93
     },
     {
       "name": "🇧🇷 Brazil 1",
-      "ping_ms": 159.19
+      "ping_ms": 81.93
+    },
+    {
+      "name": "🇮🇹 Italy 1",
+      "ping_ms": 92.41
+    },
+    {
+      "name": "🇩🇪 Germany 2",
+      "ping_ms": 92.41
+    },
+    {
+      "name": "🇯🇵 Japan 1",
+      "ping_ms": 92.41
+    },
+    {
+      "name": "🇫🇮 Finland 3",
+      "ping_ms": 76.92
+    },
+    {
+      "name": "🇩🇪 Germany 3",
+      "ping_ms": 76.92
     },
     {
       "name": "🇫🇷 France 1",
-      "ping_ms": 125.28
+      "ping_ms": 82.01
+    },
+    {
+      "name": "🇪🇸 Spain 1",
+      "ping_ms": 82.01
+    },
+    {
+      "name": "🇨🇭 Switzerland 2",
+      "ping_ms": 82.01
+    },
+    {
+      "name": "🇮🇹 Italy 2",
+      "ping_ms": 82.01
+    },
+    {
+      "name": "🇵🇱 Poland 2",
+      "ping_ms": 84.12
+    },
+    {
+      "name": "🇨🇦 Canada 1",
+      "ping_ms": 84.12
+    },
+    {
+      "name": "🇳🇱 Netherlands 1",
+      "ping_ms": 90.69
+    },
+    {
+      "name": "🇵🇱 Poland 3",
+      "ping_ms": 90.69
+    },
+    {
+      "name": "🇹🇷 Turkey 1",
+      "ping_ms": 90.69
+    },
+    {
+      "name": "🇷🇺 Russia 2",
+      "ping_ms": 90.69
+    },
+    {
+      "name": "🇫🇷 France 2",
+      "ping_ms": 51.83
     },
     {
       "name": "🇺🇸 USA 1",
-      "ping_ms": 125.28
+      "ping_ms": 51.83
     },
     {
-      "name": "🇨🇦 Canada 3",
-      "ping_ms": 88.91
+      "name": "🇪🇸 Spain 2",
+      "ping_ms": 81.24
+    },
+    {
+      "name": "🇪🇸 Spain 3",
+      "ping_ms": 81.24
     }
   ],
   "checked": 4948,
-  "working": 3134,
-  "not_working": 1814,
+  "working": 3142,
+  "not_working": 1806,
   "selected": 30,
   "auto_select": true,
-  "updated_at": "29.12.2026 14:23 UTC"
+  "updated_at": "29.12.2026 14:48 UTC"
 }
