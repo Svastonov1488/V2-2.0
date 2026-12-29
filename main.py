@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from config import SOURCES_FILE, OUTPUT_FILE
 from parser.fetcher import fetch_source
@@ -156,7 +156,17 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
 
+    ping_by_config = {config: ping for ping, config in selected}
+    server_pings = [
+        {
+            "name": unquote(item.split("#", 1)[1]) if "#" in item else "Сервер",
+            "ping_ms": ping_by_config.get(item.split("#", 1)[0]),
+        }
+        for item in configs
+    ]
+
     stats = {
+        "servers": server_pings,
         "checked": len(tasks),
         "working": len(working),
         "not_working": max(0, len(tasks) - len(working)),
