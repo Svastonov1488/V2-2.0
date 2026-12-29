@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
@@ -140,10 +141,16 @@ def main():
     verified_selected = [
         (ping, config) for ping, config in selected if ping is not None
     ]
-    if verified_selected:
-        best_config = verified_selected[0][1].split("#", 1)[0]
-        auto_name = quote("🇪🇺 AUTO — Самый быстрый ⚡", safe="")
-        output_configs.append(f"{best_config}#{auto_name}")
+    # Если проверенные по задержке конфиги есть — берём самый быстрый.
+    # Если проверка не поддержала транспорт (например, XHTTP), всё равно
+    # добавляем AUTO на первый доступный конфиг, а клиент использует lowestdelay.
+    auto_candidate = (
+        verified_selected[0][1] if verified_selected
+        else (configs[0] if configs else None)
+    )
+    if auto_candidate:
+        auto_name = quote("🇪🇺 AUTO — Автовыбор ⚡", safe="")
+        output_configs.append(f"{auto_candidate.split('#', 1)[0]}#{auto_name}")
 
     output_configs.extend(configs)
 
@@ -176,11 +183,24 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
 
+    stats = {
+        "checked": len(tasks),
+        "working": len(working),
+        "not_working": max(0, len(tasks) - len(working)),
+        "selected": len(configs),
+        "auto_select": bool(auto_candidate),
+        "updated_at": current_time,
+    }
+    stats_path = Path(OUTPUT_FILE).parent / "status.json"
+    with open(stats_path, "w", encoding="utf-8") as file:
+        json.dump(stats, file, ensure_ascii=False, indent=2)
+
     print("--------------------------------")
-    print(f"Checked: {len(tasks)}")
-    print(f"Reachable: {len(working)}")
-    print(f"Selected: {len(configs)}")
-    print(f"Auto-select entry: {'enabled' if selected else 'unavailable'}")
+    print(f"Checked: {stats['checked']}")
+    print(f"Reachable: {stats['working']}")
+    print(f"Not confirmed working: {stats['not_working']}")
+    print(f"Selected: {stats['selected']}")
+    print(f"Auto-select entry: {'enabled' if stats['auto_select'] else 'unavailable'}")
     print(f"Output: {OUTPUT_FILE}")
 
 
