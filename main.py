@@ -156,7 +156,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write(result)
 
-    ping_by_config = {config: ping for ping, config in selected}
+    ping_by_config = {config.split("#", 1)[0]: ping for ping, config in selected}
     server_pings = [
         {
             "name": unquote(item.split("#", 1)[1]) if "#" in item else "Сервер",
