@@ -126,7 +126,7 @@ def _xray_outbound_to_links(outbound):
 
 
 def extract_from_json(data):
-    configs = set()
+    configs = []
 
     if isinstance(data, dict):
         # Xray profile: one JSON may contain many proxy outbounds and a balancer.
@@ -141,7 +141,7 @@ def extract_from_json(data):
 
     elif isinstance(data, list):
         for item in data:
-            configs.update(extract_from_json(item))
+            configs.extend(extract_from_json(item))
 
     elif isinstance(data, str):
         configs.extend(extract_configs(data))
@@ -157,7 +157,7 @@ def extract_from_json(data):
 
 
 def process_source(text):
-    configs = set()
+    configs = []
     if not isinstance(text, str) or not text.strip():
         return configs
 
@@ -169,9 +169,9 @@ def process_source(text):
 
     decoded = decode_base64(text)
     if decoded:
-        configs.update(extract_configs(decoded))
+        configs.extend(extract_configs(decoded))
         try:
-            configs.update(extract_from_json(json.loads(decoded)))
+            configs.extend(extract_from_json(json.loads(decoded)))
         except (json.JSONDecodeError, TypeError):
             pass
 
