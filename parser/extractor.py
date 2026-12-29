@@ -7,18 +7,18 @@ from parser.decoder import decode_base64
 
 
 def extract_configs(text):
-    configs = set()
+    configs = []
     protocols = "|".join(re.escape(protocol) for protocol in SUPPORTED_PROTOCOLS)
     pattern = re.compile(rf"(?:{protocols})://[^\s<>\"']+", re.IGNORECASE)
 
     for match in pattern.findall(text):
-        configs.add(match.rstrip(",;)]}\"'"))
+        configs.append(match.rstrip(",;)]}\"'"))
     return configs
 
 
 def _xray_outbound_to_links(outbound):
     """Convert supported Xray JSON proxy outbounds into shareable URI links."""
-    links = set()
+    links = []
     if not isinstance(outbound, dict):
         return links
 
@@ -120,7 +120,7 @@ def _xray_outbound_to_links(outbound):
         tag = str(outbound.get("tag") or "xray-node")
         fragment = quote(tag, safe="")
         query = urlencode(params, doseq=True, safe=",")
-        links.add(f"vless://{quote(str(user_id), safe='')}@{host}:{port}?{query}#{fragment}")
+        links.append(f"vless://{quote(str(user_id), safe='')}@{host}:{port}?{query}#{fragment}")
 
     return links
 
@@ -130,26 +130,26 @@ def extract_from_json(data):
 
     if isinstance(data, dict):
         # Xray profile: one JSON may contain many proxy outbounds and a balancer.
-        configs.update(_xray_outbound_to_links(data))
+        configs.extend(_xray_outbound_to_links(data))
         outbounds = data.get("outbounds")
         if isinstance(outbounds, list):
             for outbound in outbounds:
-                configs.update(_xray_outbound_to_links(outbound))
+                configs.extend(_xray_outbound_to_links(outbound))
 
         for value in data.values():
-            configs.update(extract_from_json(value))
+            configs.extend(extract_from_json(value))
 
     elif isinstance(data, list):
         for item in data:
             configs.update(extract_from_json(item))
 
     elif isinstance(data, str):
-        configs.update(extract_configs(data))
+        configs.extend(extract_configs(data))
         decoded = decode_base64(data)
         if decoded:
-            configs.update(extract_configs(decoded))
+            configs.extend(extract_configs(decoded))
             try:
-                configs.update(extract_from_json(json.loads(decoded)))
+                configs.extend(extract_from_json(json.loads(decoded)))
             except (json.JSONDecodeError, TypeError):
                 pass
 
@@ -161,9 +161,9 @@ def process_source(text):
     if not isinstance(text, str) or not text.strip():
         return configs
 
-    configs.update(extract_configs(text))
+    configs.extend(extract_configs(text))
     try:
-        configs.update(extract_from_json(json.loads(text)))
+        configs.extend(extract_from_json(json.loads(text)))
     except (json.JSONDecodeError, TypeError):
         pass
 
