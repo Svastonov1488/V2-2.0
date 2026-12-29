@@ -1,130 +1,130 @@
 {
   "servers": [
     {
-      "name": "🇪🇸 Spain 1",
-      "ping_ms": 32.86
-    },
-    {
-      "name": "🇪🇸 Spain 2",
-      "ping_ms": 33.25
-    },
-    {
       "name": "🇵🇱 Poland 1",
-      "ping_ms": 33.25
+      "ping_ms": 160.83
     },
     {
-      "name": "🇷🇺 Russia 1",
-      "ping_ms": 29.23
-    },
-    {
-      "name": "🇷🇺 Russia 2",
-      "ping_ms": 37.12
-    },
-    {
-      "name": "🇯🇵 Japan 1",
-      "ping_ms": 37.12
-    },
-    {
-      "name": "🇫🇮 Finland 1",
-      "ping_ms": 52.17
-    },
-    {
-      "name": "🇩🇪 Germany 1",
-      "ping_ms": 52.17
-    },
-    {
-      "name": "🇦🇺 Australia 1",
-      "ping_ms": 52.17
-    },
-    {
-      "name": "🇮🇹 Italy 1",
-      "ping_ms": 33.89
-    },
-    {
-      "name": "🇸🇬 Singapore 1",
-      "ping_ms": 36.7
-    },
-    {
-      "name": "🇳🇱 Netherlands 1",
-      "ping_ms": 36.7
-    },
-    {
-      "name": "🇸🇬 Singapore 2",
-      "ping_ms": 50.83
-    },
-    {
-      "name": "🇸🇪 Sweden 1",
-      "ping_ms": 50.83
+      "name": "🇪🇸 Spain 1",
+      "ping_ms": 161.63
     },
     {
       "name": "🇵🇱 Poland 2",
-      "ping_ms": 33.11
+      "ping_ms": 161.63
     },
     {
-      "name": "🇬🇧 UK 1",
-      "ping_ms": 33.11
+      "name": "🇫🇮 Finland 1",
+      "ping_ms": 71.82
     },
     {
-      "name": "🇸🇪 Sweden 2",
-      "ping_ms": 36.46
+      "name": "🇩🇪 Germany 1",
+      "ping_ms": 71.82
     },
     {
-      "name": "🇯🇵 Japan 2",
-      "ping_ms": 36.46
+      "name": "🇪🇸 Spain 2",
+      "ping_ms": 63.02
     },
     {
-      "name": "🇬🇧 UK 2",
-      "ping_ms": 50.64
+      "name": "🇦🇺 Australia 1",
+      "ping_ms": 63.02
     },
     {
-      "name": "🇵🇱 Poland 3",
-      "ping_ms": 49.72
+      "name": "🇹🇷 Turkey 1",
+      "ping_ms": 57.45
     },
     {
-      "name": "🇨🇭 Switzerland 1",
-      "ping_ms": 49.72
+      "name": "🇹🇷 Turkey 2",
+      "ping_ms": 57.45
     },
     {
-      "name": "🇸🇬 Singapore 3",
-      "ping_ms": 35.86
-    },
-    {
-      "name": "🇸🇬 Singapore 4",
-      "ping_ms": 35.86
-    },
-    {
-      "name": "🇸🇪 Sweden 3",
-      "ping_ms": 35.86
-    },
-    {
-      "name": "🇦🇺 Australia 2",
-      "ping_ms": 35.86
-    },
-    {
-      "name": "🇮🇹 Italy 2",
-      "ping_ms": 28.82
-    },
-    {
-      "name": "🇫🇮 Finland 2",
-      "ping_ms": 28.82
+      "name": "🇯🇵 Japan 1",
+      "ping_ms": 78.93
     },
     {
       "name": "🇰🇷 South Korea 1",
-      "ping_ms": 42.07
+      "ping_ms": 78.93
     },
     {
-      "name": "🇷🇺 Russia 3",
-      "ping_ms": 42.07
+      "name": "🇮🇳 India 1",
+      "ping_ms": 160.78
+    },
+    {
+      "name": "🇫🇮 Finland 2",
+      "ping_ms": 157.95
+    },
+    {
+      "name": "🇮🇹 Italy 1",
+      "ping_ms": 160.63
+    },
+    {
+      "name": "🇫🇮 Finland 3",
+      "ping_ms": 160.63
+    },
+    {
+      "name": "🇷🇺 Russia 1",
+      "ping_ms": 161.25
+    },
+    {
+      "name": "🇩🇪 Germany 2",
+      "ping_ms": 158.74
+    },
+    {
+      "name": "🇮🇹 Italy 2",
+      "ping_ms": 149.56
+    },
+    {
+      "name": "🇫🇮 Finland 4",
+      "ping_ms": 149.88
+    },
+    {
+      "name": "🇨🇦 Canada 1",
+      "ping_ms": 159.67
+    },
+    {
+      "name": "🇨🇦 Canada 2",
+      "ping_ms": 159.67
+    },
+    {
+      "name": "🇹🇷 Turkey 3",
+      "ping_ms": 159.85
+    },
+    {
+      "name": "🇵🇱 Poland 3",
+      "ping_ms": 159.66
+    },
+    {
+      "name": "🇳🇱 Netherlands 1",
+      "ping_ms": 157.87
+    },
+    {
+      "name": "🇬🇧 UK 1",
+      "ping_ms": 161.99
+    },
+    {
+      "name": "🇸🇪 Sweden 1",
+      "ping_ms": 155.94
+    },
+    {
+      "name": "🇧🇷 Brazil 1",
+      "ping_ms": 159.19
+    },
+    {
+      "name": "🇫🇷 France 1",
+      "ping_ms": 125.28
     },
     {
       "name": "🇺🇸 USA 1",
-      "ping_ms": 28.09
+      "ping_ms": 125.28
+    },
+    {
+      "name": "🇨🇦 Canada 3",
+      "ping_ms": 88.91
     }
   ],
-  "checked": 4923,
-  "working": 3155,
-  "not_working": 1768,
+  "checked": 4948,
+  "working": 3134,
+  "not_working": 1814,
   "selected": 30,
   "auto_select": true,
-  "updated_at": "29.12.2026 14:12 UTC"
+  "updated_at": "29.12.2026 14:23 UTC"
 }
