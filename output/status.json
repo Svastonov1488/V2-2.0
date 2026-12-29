@@ -2,17 +2,25 @@
   "servers": [
     {
       "name": "🇷🇺 Russia 1",
-      "ping_ms": 1047.57
+      "ping_ms": 1154.38
+    },
+    {
+      "name": "🇪🇸 Spain 1",
+      "ping_ms": 463.67
+    },
+    {
+      "name": "🇷🇺 Russia 2",
+      "ping_ms": 1136.97
     },
     {
       "name": "🇨🇭 Switzerland 1",
-      "ping_ms": 740.21
+      "ping_ms": 846.65
     }
   ],
-  "checked": 10,
-  "working": 2,
-  "not_working": 8,
-  "selected": 2,
+  "checked": 20,
+  "working": 4,
+  "not_working": 16,
+  "selected": 4,
   "auto_select": true,
-  "updated_at": "29.12.2026 18:31 UTC"
+  "updated_at": "29.12.2026 20:37 UTC"
 }

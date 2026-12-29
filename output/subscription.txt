@@ -7,7 +7,9 @@
 #subscription-ping-onopen-enabled: 1
 #ping-type: proxy
 #check-url-via-proxy: https://cp.cloudflare.com/generate_204
-#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 29.12.2026 18:31 UTC
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@torr-01.file-rkat.online:443?encryption=none&security=reality&sni=torr-01.file-rkat.online&fp=firefox&pbk=DBQ6reEwiaD6tsJabyDDOh1LXn2-O14QeGdgLh1S008&sid=025da50467f65f4d&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AA%F0%9F%87%BA%20AUTO%20%E2%80%94%20%D0%90%D0%B2%D1%82%D0%BE%D0%B2%D1%8B%D0%B1%D0%BE%D1%80%20%E2%9A%A1
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@entry-vyuga-in.file-rkat.online:443?encryption=none&security=reality&sni=md-76.file-rkat.online&fp=firefox&pbk=gQ77kXT_HW87HDpD0u95L7gAPBNuV8e4kFgUdKH56l8&sid=803c4bb737a161c0&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20Russia%201
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 29.12.2026 20:37 UTC
+vless://91cb9e58-70eb-4e76-804e-7b38b8b20ece@md-45.file-rkat.online:443?encryption=none&security=reality&sni=md-45.file-rkat.online&fp=firefox&pbk=YT22HNqSgPE-FN5G0fAV5dzEEWqIHNXlg5CUiA8GcGc&sid=6731f32209cb71ce&type=tcp#%F0%9F%87%AA%F0%9F%87%BA%20AUTO%20%E2%80%94%20%D0%90%D0%B2%D1%82%D0%BE%D0%B2%D1%8B%D0%B1%D0%BE%D1%80%20%E2%9A%A1
+vless://91cb9e58-70eb-4e76-804e-7b38b8b20ece@entry-vyuga-in.file-rkat.online:443?encryption=none&security=reality&sni=md-76.file-rkat.online&fp=firefox&pbk=gQ77kXT_HW87HDpD0u95L7gAPBNuV8e4kFgUdKH56l8&sid=803c4bb737a161c0&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20Russia%201
+vless://91cb9e58-70eb-4e76-804e-7b38b8b20ece@md-45.file-rkat.online:443?encryption=none&security=reality&sni=md-45.file-rkat.online&fp=firefox&pbk=YT22HNqSgPE-FN5G0fAV5dzEEWqIHNXlg5CUiA8GcGc&sid=6731f32209cb71ce&type=tcp#%F0%9F%87%AA%F0%9F%87%B8%20Spain%201
+vless://f716614f-1f68-4df4-afa6-18dd0b90832a@entry-vyuga-in.file-rkat.online:443?encryption=none&security=reality&sni=md-76.file-rkat.online&fp=firefox&pbk=gQ77kXT_HW87HDpD0u95L7gAPBNuV8e4kFgUdKH56l8&sid=803c4bb737a161c0&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20Russia%202
 vless://f716614f-1f68-4df4-afa6-18dd0b90832a@torr-01.file-rkat.online:443?encryption=none&security=reality&sni=torr-01.file-rkat.online&fp=firefox&pbk=DBQ6reEwiaD6tsJabyDDOh1LXn2-O14QeGdgLh1S008&sid=025da50467f65f4d&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%A8%F0%9F%87%AD%20Switzerland%201
