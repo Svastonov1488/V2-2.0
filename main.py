@@ -142,6 +142,8 @@ def main():
         "#subscription-autoconnect: 1",
         "#subscription-autoconnect-type: lowestdelay",
         "#subscription-ping-onopen-enabled: 1",
+        "#ping-type: proxy",
+        "#check-url-via-proxy: https://cp.cloudflare.com/generate_204",
         (
             f"#announce: Не работает? Обновите подписку "
             f"// Автор @KFCElmir // обновлено: {current_time}"
