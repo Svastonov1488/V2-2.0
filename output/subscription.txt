@@ -7,7 +7,7 @@
 #subscription-ping-onopen-enabled: 1
 #ping-type: proxy
 #check-url-via-proxy: https://cp.cloudflare.com/generate_204
-#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 30.12.2026 09:04 UTC
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 30.12.2026 09:05 UTC
 hy2://3f321d79-8d43-4a60-b9b1-0ca91a966ada@gaming-01.file-rkat.online:443?sni=gaming-01.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=fJSkPQpouw3sqQ7gk2rxf2He#Spain #1
 hy2://3f321d79-8d43-4a60-b9b1-0ca91a966ada@gaming-03.file-rkat.online:443?sni=gaming-03.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=NguKAR_Cst9P3dEdjhIp72Tc#Spain #2
 hy2://3f321d79-8d43-4a60-b9b1-0ca91a966ada@pop-12.file-rkat.online:443?sni=pop-12.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=NTXI4sDUyNctYuLlki2BghTW#Russia #3
