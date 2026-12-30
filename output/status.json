@@ -2,15 +2,15 @@
   "servers": [
     {
       "name": "🇪🇸 Spain 1",
-      "ping_ms": 418.02
+      "ping_ms": 392.89
     },
     {
       "name": "🇪🇸 Spain 2",
-      "ping_ms": 432.0
+      "ping_ms": 423.12
     },
     {
       "name": "🇨🇭 Switzerland 1",
-      "ping_ms": 781.52
+      "ping_ms": 434.44
     }
   ],
   "checked": 30,
@@ -18,5 +18,5 @@
   "not_working": 27,
   "selected": 3,
   "auto_select": true,
-  "updated_at": "30.12.2026 07:03 UTC"
+  "updated_at": "30.12.2026 07:38 UTC"
 }
