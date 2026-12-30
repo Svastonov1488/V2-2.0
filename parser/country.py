@@ -8,6 +8,57 @@ import requests
 GEOIP_URL = "http://ip-api.com/batch"
 GEOIP_TIMEOUT = 12
 
+# Country names returned by ip-api.com -> Unicode flag emoji.
+# Keep the readable country name too, so clients can show both.
+COUNTRY_FLAGS = {
+    "Russia": "🇷🇺",
+    "Spain": "🇪🇸",
+    "Poland": "🇵🇱",
+    "Switzerland": "🇨🇭",
+    "Germany": "🇩🇪",
+    "France": "🇫🇷",
+    "Netherlands": "🇳🇱",
+    "United Kingdom": "🇬🇧",
+    "United States": "🇺🇸",
+    "Canada": "🇨🇦",
+    "Italy": "🇮🇹",
+    "Sweden": "🇸🇪",
+    "Finland": "🇫🇮",
+    "Norway": "🇳🇴",
+    "Denmark": "🇩🇰",
+    "Czechia": "🇨🇿",
+    "Czech Republic": "🇨🇿",
+    "Austria": "🇦🇹",
+    "Belgium": "🇧🇪",
+    "Romania": "🇷🇴",
+    "Bulgaria": "🇧🇬",
+    "Ukraine": "🇺🇦",
+    "Turkey": "🇹🇷",
+    "Türkiye": "🇹🇷",
+    "Japan": "🇯🇵",
+    "Singapore": "🇸🇬",
+    "Hong Kong": "🇭🇰",
+    "South Korea": "🇰🇷",
+    "Australia": "🇦🇺",
+    "Brazil": "🇧🇷",
+    "India": "🇮🇳",
+    "Latvia": "🇱🇻",
+    "Lithuania": "🇱🇹",
+    "Estonia": "🇪🇪",
+    "Portugal": "🇵🇹",
+    "Greece": "🇬🇷",
+    "Ireland": "🇮🇪",
+    "Luxembourg": "🇱🇺",
+    "Moldova": "🇲🇩",
+    "Serbia": "🇷🇸",
+    "Slovakia": "🇸🇰",
+    "Slovenia": "🇸🇮",
+    "Hungary": "🇭🇺",
+    "Iceland": "🇮🇸",
+    "Israel": "🇮🇱",
+    "United Arab Emirates": "🇦🇪",
+}
+
 
 def _public_ipv4(host):
     """Return a public IPv4 address for an IP literal or hostname."""
@@ -96,7 +147,9 @@ def rename_configs(configs):
     for number, config in enumerate(sorted(configs), start=1):
         ip = hosts.get(config)
         country = countries.get(ip, "Unknown")
+        flag = COUNTRY_FLAGS.get(country, "")
         clean_config = config.split("#", 1)[0]
-        renamed.append(f"{clean_config}#{country} #{number}")
+        label = f"{flag} {country}".strip()
+        renamed.append(f"{clean_config}#{label} #{number}")
 
     return renamed
