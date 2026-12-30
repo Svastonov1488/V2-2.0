@@ -96,6 +96,9 @@ def main():
 
         output_configs.append(config)
 
+    # Keep the existing subscription size limit: at most 30 configs.
+    output_configs = output_configs[:30]
+
     # Exclusions are deliberately one-shot: consume them after this run.
     if EXCLUSIONS_FILE.exists():
         EXCLUSIONS_FILE.write_text("", encoding="utf-8")
