@@ -1,7 +1,6 @@
 import ipaddress
 import socket
-from collections import defaultdict
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 import requests
 
@@ -36,45 +35,43 @@ def _public_ipv4(host):
     return None
 
 
-def _flag(country_code):
-    if not country_code or len(country_code) != 2 or not country_code.isalpha():
-        return "🌐"
-    return "".join(chr( ord(char.upper()) + 127397) for char in country_code)
-
-
 def _lookup_countries(ips):
     """Look up public server IPs only; never send proxy credentials or UUIDs."""
     if not ips:
         return {}
 
-    payload = [
-        {"query": ip, "fields": "status,country,countryCode"}
-        for ip in sorted(ips)
-    ]
-    try:
-        response = requests.post(
-            GEOIP_URL,
-            json=payload,
-            timeout=GEOIP_TIMEOUT,
-            headers={"User-Agent": "V2Keys-Parser/2.0"},
-        )
-        response.raise_for_status()
-        data = response.json()
-    except (requests.RequestException, ValueError):
-        print("[WARNING] Geo-IP lookup unavailable; using Unknown labels")
-        return {}
-
     result = {}
-    for ip, item in zip(sorted(ips), data):
-        if item.get("status") == "success":
-            result[ip] = (
-                _flag(item.get("countryCode")),
-                item.get("country") or "Unknown",
+    sorted_ips = sorted(ips)
+
+    # ip-api batch endpoint accepts at most 100 addresses per request.
+    for start in range(0, len(sorted_ips), 100):
+        chunk = sorted_ips[start:start + 100]
+        payload = [
+            {"query": ip, "fields": "status,country"}
+            for ip in chunk
+        ]
+        try:
+            response = requests.post(
+                GEOIP_URL,
+                json=payload,
+                timeout=GEOIP_TIMEOUT,
+                headers={"User-Agent": "V2Keys-Parser/2.0"},
             )
+            response.raise_for_status()
+            data = response.json()
+        except (requests.RequestException, ValueError):
+            print("[WARNING] Geo-IP lookup unavailable; using Unknown labels")
+            continue
+
+        for ip, item in zip(chunk, data):
+            if item.get("status") == "success":
+                result[ip] = item.get("country") or "Unknown"
+
     return result
 
 
 def rename_configs(configs):
+    """Assign one global, sequential number to every config in the subscription."""
     hosts = {}
     ips = set()
 
@@ -83,23 +80,23 @@ def rename_configs(configs):
             host = urlsplit(config.split("#", 1)[0]).hostname
         except ValueError:
             host = None
+
         if not host:
             continue
+
         ip = _public_ipv4(host)
         if ip:
             hosts[config] = ip
             ips.add(ip)
 
     countries = _lookup_countries(ips)
-    counters = defaultdict(int)
     renamed = []
 
-    for config in sorted(configs):
+    # Sorting makes numbering deterministic for an unchanged set of configs.
+    for number, config in enumerate(sorted(configs), start=1):
         ip = hosts.get(config)
-        flag, country = countries.get(ip, ("🌐", "Unknown"))
-        counters[country] += 1
-        name = f"{flag} {country} {counters[country]}"
+        country = countries.get(ip, "Unknown")
         clean_config = config.split("#", 1)[0]
-        renamed.append(f"{clean_config}#{quote(name, safe='')}")
+        renamed.append(f"{clean_config}#{country} #{number}")
 
     return renamed
