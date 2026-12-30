@@ -54,11 +54,11 @@
     },
     {
       "name": "Russia #14",
-      "ping_ms": null
+      "ping_ms": 772.52
     },
     {
       "name": "Spain #15",
-      "ping_ms": null
+      "ping_ms": 457.94
     },
     {
       "name": "Poland #16",
@@ -82,11 +82,11 @@
     },
     {
       "name": "Russia #21",
-      "ping_ms": null
+      "ping_ms": 747.09
     },
     {
       "name": "Spain #22",
-      "ping_ms": null
+      "ping_ms": 380.36
     },
     {
       "name": "Poland #23",
@@ -114,19 +114,21 @@
     },
     {
       "name": "Russia #29",
-      "ping_ms": null
+      "ping_ms": 778.06
     },
     {
       "name": "Switzerland #30",
-      "ping_ms": null
+      "ping_ms": 570.34
     }
   ],
   "checked": 30,
-  "working": 30,
-  "not_working": 0,
+  "working": 6,
+  "not_working": 24,
   "selected": 30,
-  "auto_select": false,
+  "auto_select": true,
+  "auto_name": "⚡ Автовыбор",
+  "auto_ping_ms": 380.36,
   "parsed": 30,
   "excluded_once": 0,
-  "updated_at": "30.12.2026 09:05 UTC"
+  "updated_at": "30.12.2026 09:18 UTC"
 }
