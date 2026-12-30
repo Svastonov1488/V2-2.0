@@ -1,124 +1,124 @@
 {
   "servers": [
     {
-      "name": "Spain #1",
+      "name": "🇪🇸 Spain #1",
       "ping_ms": null
     },
     {
-      "name": "Spain #2",
+      "name": "🇪🇸 Spain #2",
       "ping_ms": null
     },
     {
-      "name": "Russia #3",
+      "name": "🇷🇺 Russia #3",
       "ping_ms": null
     },
     {
-      "name": "Spain #4",
+      "name": "🇪🇸 Spain #4",
       "ping_ms": null
     },
     {
-      "name": "Spain #5",
+      "name": "🇪🇸 Spain #5",
       "ping_ms": null
     },
     {
-      "name": "Russia #6",
+      "name": "🇷🇺 Russia #6",
       "ping_ms": null
     },
     {
-      "name": "Spain #7",
+      "name": "🇪🇸 Spain #7",
       "ping_ms": null
     },
     {
-      "name": "Spain #8",
+      "name": "🇪🇸 Spain #8",
       "ping_ms": null
     },
     {
-      "name": "Russia #9",
+      "name": "🇷🇺 Russia #9",
       "ping_ms": null
     },
     {
-      "name": "Russia #10",
+      "name": "🇷🇺 Russia #10",
       "ping_ms": null
     },
     {
-      "name": "Russia #11",
+      "name": "🇷🇺 Russia #11",
       "ping_ms": null
     },
     {
-      "name": "Russia #12",
+      "name": "🇷🇺 Russia #12",
       "ping_ms": null
     },
     {
-      "name": "Spain #13",
+      "name": "🇪🇸 Spain #13",
       "ping_ms": null
     },
     {
-      "name": "Russia #14",
+      "name": "🇷🇺 Russia #14",
       "ping_ms": null
     },
     {
-      "name": "Spain #15",
-      "ping_ms": 520.38
+      "name": "🇪🇸 Spain #15",
+      "ping_ms": 486.44
     },
     {
-      "name": "Poland #16",
+      "name": "🇵🇱 Poland #16",
       "ping_ms": null
     },
     {
-      "name": "Russia #17",
+      "name": "🇷🇺 Russia #17",
       "ping_ms": null
     },
     {
-      "name": "Russia #18",
+      "name": "🇷🇺 Russia #18",
       "ping_ms": null
     },
     {
-      "name": "Russia #19",
+      "name": "🇷🇺 Russia #19",
       "ping_ms": null
     },
     {
-      "name": "Spain #20",
+      "name": "🇪🇸 Spain #20",
       "ping_ms": null
     },
     {
-      "name": "Russia #21",
+      "name": "🇷🇺 Russia #21",
       "ping_ms": null
     },
     {
-      "name": "Spain #22",
-      "ping_ms": 496.74
+      "name": "🇪🇸 Spain #22",
+      "ping_ms": 416.39
     },
     {
-      "name": "Poland #23",
+      "name": "🇵🇱 Poland #23",
       "ping_ms": null
     },
     {
-      "name": "Russia #24",
+      "name": "🇷🇺 Russia #24",
       "ping_ms": null
     },
     {
-      "name": "Russia #25",
+      "name": "🇷🇺 Russia #25",
       "ping_ms": null
     },
     {
-      "name": "Russia #26",
+      "name": "🇷🇺 Russia #26",
       "ping_ms": null
     },
     {
-      "name": "Spain #27",
+      "name": "🇪🇸 Spain #27",
       "ping_ms": null
     },
     {
-      "name": "Spain #28",
+      "name": "🇪🇸 Spain #28",
       "ping_ms": null
     },
     {
-      "name": "Russia #29",
+      "name": "🇷🇺 Russia #29",
       "ping_ms": null
     },
     {
-      "name": "Switzerland #30",
-      "ping_ms": 502.22
+      "name": "🇨🇭 Switzerland #30",
+      "ping_ms": 824.71
     }
   ],
   "checked": 30,
@@ -127,8 +127,8 @@
   "selected": 30,
   "auto_select": true,
   "auto_name": "⚡ Автовыбор",
-  "auto_ping_ms": 496.74,
+  "auto_ping_ms": 416.39,
   "parsed": 30,
   "excluded_once": 0,
-  "updated_at": "30.12.2026 09:31 UTC"
+  "updated_at": "30.12.2026 09:33 UTC"
 }
