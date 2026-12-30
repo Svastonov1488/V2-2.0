@@ -37,6 +37,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install sing-box
+        run: |
+          set -e
+          DOWNLOAD_URL=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r '.assets[] | select(.name | test("linux-amd64.tar.gz$")) | .browser_download_url' | head -n 1)
+          test -n "$DOWNLOAD_URL"
+          mkdir -p "$RUNNER_TEMP/sing-box"
+          curl -fsSL "$DOWNLOAD_URL" -o "$RUNNER_TEMP/sing-box.tar.gz"
+          tar -xzf "$RUNNER_TEMP/sing-box.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/sing-box"
+          sudo install "$RUNNER_TEMP/sing-box/sing-box" /usr/local/bin/sing-box
+          sing-box version
+
       - name: Install libraries
         run: |
           pip install -r requirements.txt
