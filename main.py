@@ -130,7 +130,7 @@ def main():
     if successful_pings:
         best_config, best_ping = min(successful_pings, key=lambda item: item[1])
         clean_config = best_config.split("#", 1)[0]
-        auto_line = f"{clean_config}#⚡ Автовыбор"
+        auto_line = f"{clean_config}#🇪🇺 ⚡ Автовыбор"
         print(f"[AUTO] Selected config with {best_ping} ms")
     else:
         print("[AUTO] No successful ping checks; no AUTO shortcut was generated.")
@@ -178,7 +178,7 @@ def main():
         "not_working": len(ping_results) - len(successful_pings),
         "selected": len(output_configs),
         "auto_select": auto_line is not None,
-        "auto_name": "⚡ Автовыбор" if auto_line else None,
+        "auto_name": "🇪🇺 ⚡ Автовыбор" if auto_line else None,
         "auto_ping_ms": best_ping,
         "parsed": len(configs),
         "excluded_once": excluded_count,
