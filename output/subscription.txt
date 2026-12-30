@@ -7,17 +7,7 @@
 #subscription-ping-onopen-enabled: 1
 #ping-type: proxy
 #check-url-via-proxy: https://cp.cloudflare.com/generate_204
-#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 30.12.2026 15:47 UTC
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@torr-01.file-rkat.online:443?encryption=none&security=reality&sni=torr-01.file-rkat.online&fp=firefox&pbk=DBQ6reEwiaD6tsJabyDDOh1LXn2-O14QeGdgLh1S008&sid=025da50467f65f4d&type=tcp&flow=xtls-rprx-vision#🇪🇺 ⚡ Автовыбор
-hy2://f716614f-1f68-4df4-afa6-18dd0b90832a@gaming-01.file-rkat.online:443?sni=gaming-01.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=fJSkPQpouw3sqQ7gk2rxf2He#🇪🇸 Spain #1
-hy2://f716614f-1f68-4df4-afa6-18dd0b90832a@gaming-03.file-rkat.online:443?sni=gaming-03.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=NguKAR_Cst9P3dEdjhIp72Tc#🇪🇸 Spain #2
-hy2://f716614f-1f68-4df4-afa6-18dd0b90832a@pop-12.file-rkat.online:443?sni=pop-12.file-rkat.online&fp=firefox&obfs=salamander&obfs-password=NTXI4sDUyNctYuLlki2BghTW#🇷🇺 Russia #3
-vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #4
-vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #5
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@185.244.41.203:443?encryption=none&security=reality&sni=jp-04.file-rkat.online&fp=firefox&pbk=8JWK9DTk_R0rR5-cRtWZbrS778xVfniawvge_nB7U0M&sid=b2f1f3c70dec9c1b&type=xhttp&path=%2Fapi%2Fv2%2F46cee588&mode=packet-up#🇷🇺 Russia #6
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@185.244.41.203:443?encryption=none&security=reality&sni=turk-06.file-rkat.online&fp=firefox&pbk=FxpBoFph9_zDrPXaJbHb-DF8Z2dfA1Yiz6_NGSpLUiI&sid=c662ca5c26ebe0cc&type=xhttp&path=%2Fpublic%2F7457e26e&mode=packet-up#🇷🇺 Russia #7
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@185.244.41.203:443?encryption=none&security=reality&sni=usa-04.file-rkat.online&fp=firefox&pbk=HEP3kIgqDy8pWQq2XlX219KkXaFN0oPF6ORcX2ZPcjU&sid=ced980de3277a859&type=xhttp&path=%2Fapi%2Fv2%2F9c6f5410&mode=packet-up#🇷🇺 Russia #8
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@195.226.89.135:443?encryption=none&security=reality&sni=ger-03.file-rkat.online&fp=firefox&pbk=fHrXav3bmBMej6ZAPxIHiNzK2KFGpZy_f8mrsVpDOi8&sid=d71eef3cac413fcc&type=xhttp&path=%2Fpublic%2Fafa2eec5&mode=packet-up&extra=%7B%22xmux%22%3A%7B%22maxConnections%22%3A2%2C%22maxConcurrency%22%3A0%2C%22cMaxReuseTimes%22%3A0%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%2C%22hKeepAlivePeriod%22%3A0%7D%7D#🇪🇸 Spain #9
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@195.226.90.129:443?encryption=none&security=reality&sni=ams-03.file-rkat.online&fp=firefox&pbk=YT22HNqSgPE-FN5G0fAV5dzEEWqIHNXlg5CUiA8GcGc&sid=6731f32209cb71ce&type=xhttp&path=%2Fpublic%2Ff2963f8c&mode=packet-up&extra=%7B%22xmux%22%3A%7B%22maxConnections%22%3A1%2C%22maxConcurrency%22%3A0%2C%22cMaxReuseTimes%22%3A0%2C%22hMaxRequestTimes%22%3A%225000-8000%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%2C%22hKeepAlivePeriod%22%3A15%7D%7D#🇪🇸 Spain #10
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@entry-vyuga-in.file-rkat.online:443?encryption=none&security=reality&sni=md-76.file-rkat.online&fp=firefox&pbk=gQ77kXT_HW87HDpD0u95L7gAPBNuV8e4kFgUdKH56l8&sid=803c4bb737a161c0&type=tcp#🇷🇺 Russia #11
-vless://f716614f-1f68-4df4-afa6-18dd0b90832a@torr-01.file-rkat.online:443?encryption=none&security=reality&sni=torr-01.file-rkat.online&fp=firefox&pbk=DBQ6reEwiaD6tsJabyDDOh1LXn2-O14QeGdgLh1S008&sid=025da50467f65f4d&type=tcp&flow=xtls-rprx-vision#🇨🇭 Switzerland #12
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 30.12.2026 21:48 UTC
+vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #1
+vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #2
+vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #3
