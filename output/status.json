@@ -58,7 +58,7 @@
     },
     {
       "name": "🇪🇸 Spain #15",
-      "ping_ms": 591.79
+      "ping_ms": 617.2
     },
     {
       "name": "🇵🇱 Poland #16",
@@ -86,7 +86,7 @@
     },
     {
       "name": "🇪🇸 Spain #22",
-      "ping_ms": 574.78
+      "ping_ms": 586.92
     },
     {
       "name": "🇵🇱 Poland #23",
@@ -118,7 +118,7 @@
     },
     {
       "name": "🇨🇭 Switzerland #30",
-      "ping_ms": 983.57
+      "ping_ms": 929.2
     }
   ],
   "checked": 30,
@@ -127,8 +127,8 @@
   "selected": 30,
   "auto_select": true,
   "auto_name": "🇪🇺 ⚡ Автовыбор",
-  "auto_ping_ms": 574.78,
+  "auto_ping_ms": 586.92,
   "parsed": 30,
   "excluded_once": 0,
-  "updated_at": "30.12.2026 13:00 UTC"
+  "updated_at": "30.12.2026 13:11 UTC"
 }
