@@ -7,5 +7,5 @@
 #subscription-ping-onopen-enabled: 1
 #ping-type: proxy
 #check-url-via-proxy: https://cp.cloudflare.com/generate_204
-#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 31.12.2026 18:25 UTC
+#announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 31.12.2026 23:59 UTC
 vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #1
