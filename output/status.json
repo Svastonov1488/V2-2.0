@@ -30,11 +30,11 @@
     },
     {
       "name": "🇷🇺 Russia #8",
-      "ping_ms": 902.97
+      "ping_ms": 791.19
     },
     {
       "name": "🇪🇸 Spain #9",
-      "ping_ms": 516.5
+      "ping_ms": 413.35
     },
     {
       "name": "🇵🇱 Poland #10",
@@ -47,8 +47,8 @@
   "selected": 10,
   "auto_select": true,
   "auto_name": "🇪🇺 ⚡ Автовыбор",
-  "auto_ping_ms": 516.5,
+  "auto_ping_ms": 413.35,
   "parsed": 10,
   "excluded_once": 0,
-  "updated_at": "31.12.2026 09:13 UTC"
+  "updated_at": "31.12.2026 10:14 UTC"
 }
