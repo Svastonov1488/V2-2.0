@@ -9,4 +9,3 @@
 #check-url-via-proxy: https://cp.cloudflare.com/generate_204
 #announce: Не работает? Обновите подписку // Автор @KFCElmir // обновлено: 01.01.2027 11:33 UTC
 vless://00000000-0000-0000-0000-000000000000@0.0.0.0:1?encryption=none&type=tcp&security=none#Unknown #1
-vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&security=none&type=tcp#Unknown #2
