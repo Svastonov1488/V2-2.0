@@ -157,11 +157,8 @@ def main():
     ]
 
     result_lines = list(header)
-    if auto_line:
-        result_lines.append(auto_line)
-    result_lines.extend(output_configs)
 
-    # Migration notices are visible in the legacy public subscription only.
+    # Migration notices appear before configs in the legacy public subscription.
     # The personal subscription Worker removes these entries by their reserved host.
     notice_configs = [
         "vless://00000000-0000-0000-0000-000000000000@notice.v2keys.invalid:443?encryption=none&type=tcp#📅 До 08.01.2027",
@@ -170,6 +167,9 @@ def main():
         "vless://00000000-0000-0000-0000-000000000000@notice.v2keys.invalid:443?encryption=none&type=tcp#📲 Новая подписка — @v2keybot",
     ]
     result_lines.extend(notice_configs)
+    if auto_line:
+        result_lines.append(auto_line)
+    result_lines.extend(output_configs)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         file.write("\n".join(result_lines) + "\n")
