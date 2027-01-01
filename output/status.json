@@ -3,16 +3,20 @@
     {
       "name": "Unknown #1",
       "ping_ms": null
+    },
+    {
+      "name": "Unknown #2",
+      "ping_ms": null
     }
   ],
-  "checked": 1,
+  "checked": 2,
   "working": 0,
-  "not_working": 1,
-  "selected": 1,
+  "not_working": 2,
+  "selected": 2,
   "auto_select": false,
   "auto_name": null,
   "auto_ping_ms": null,
-  "parsed": 1,
+  "parsed": 2,
   "excluded_once": 0,
-  "updated_at": "01.01.2027 06:31 UTC"
+  "updated_at": "01.01.2027 11:33 UTC"
 }
