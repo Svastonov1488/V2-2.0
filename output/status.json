@@ -1,62 +1,22 @@
 {
   "servers": [
     {
-      "name": "🇷🇺 Russia #1",
+      "name": "Unknown #1",
       "ping_ms": null
     },
     {
-      "name": "🇷🇺 Russia #2",
-      "ping_ms": null
-    },
-    {
-      "name": "The Netherlands #3",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #4",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #5",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #6",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #7",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #8",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #9",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #10",
-      "ping_ms": null
-    },
-    {
-      "name": "🇷🇺 Russia #11",
-      "ping_ms": null
-    },
-    {
-      "name": "🇫🇷 France #12",
+      "name": "Unknown #2",
       "ping_ms": null
     }
   ],
-  "checked": 12,
+  "checked": 2,
   "working": 0,
-  "not_working": 12,
-  "selected": 12,
+  "not_working": 2,
+  "selected": 2,
   "auto_select": false,
   "auto_name": null,
   "auto_ping_ms": null,
-  "parsed": 12,
+  "parsed": 2,
   "excluded_once": 0,
-  "updated_at": "01.01.2027 21:58 UTC"
+  "updated_at": "02.01.2027 02:33 UTC"
 }
